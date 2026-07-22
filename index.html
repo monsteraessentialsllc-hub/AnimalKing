@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Animal King — Only One Rules the Wild.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="1280" height="720" aria-label="Animal King game canvas"></canvas>
+
+    <div id="loadingScreen" class="screen active">
+      <div class="temple-card">
+        <div class="crown">♛</div>
+        <h1>ANIMAL KING</h1>
+        <p>Only One Rules the Wild.</p>
+        <div class="vine-track"><div id="vineFill" class="vine-fill"></div></div>
+        <small>Loading the ancient tournament...</small>
+      </div>
+    </div>
+
+    <div id="mainMenu" class="screen">
+      <div class="menu-panel">
+        <div class="crown">♛</div>
+        <h1>ANIMAL KING</h1>
+        <p class="tagline">Only One Rules the Wild.</p>
+        <button data-action="tournament">Tournament</button>
+        <button data-action="practice">Practice</button>
+        <button data-action="settings">Settings</button>
+        <button data-action="credits">Credits</button>
+      </div>
+    </div>
+
+    <div id="characterScreen" class="screen">
+      <div class="wide-panel">
+        <h2 id="characterModeTitle">Choose Your Fighter</h2>
+        <div id="characterGrid" class="character-grid"></div>
+        <div id="characterBio" class="bio-card"></div>
+        <div class="row">
+          <button data-action="back-main">Back</button>
+          <button id="startFightBtn">Enter the Wild</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settingsScreen" class="screen">
+      <div class="wide-panel settings-panel">
+        <h2>Settings</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="keyboard">Keyboard</button>
+          <button class="tab" data-tab="controller">Controller</button>
+          <button class="tab" data-tab="gameplay">Gameplay</button>
+        </div>
+        <div id="settingsContent"></div>
+        <div class="row">
+          <button data-action="reset-controls">Reset Defaults</button>
+          <button data-action="back-main">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="creditsScreen" class="screen">
+      <div class="stone-tablet">
+        <h2>Credits</h2>
+        <p><strong>Game Concept & Direction</strong><br>Julian Santino Butler</p>
+        <p><strong>Programming & Prototype Build</strong><br>OpenAI</p>
+        <p><strong>Title</strong><br>Animal King</p>
+        <p><em>Only One Rules the Wild.</em></p>
+        <button data-action="back-main">Back</button>
+      </div>
+    </div>
+
+    <div id="fightHud" class="hud hidden">
+      <div class="hud-side">
+        <div id="p1Name" class="fighter-name"></div>
+        <div class="bar health"><div id="p1Health"></div></div>
+        <div class="bar meter"><div id="p1Meter"></div></div>
+      </div>
+      <div id="roundTimer" class="timer">99</div>
+      <div class="hud-side right">
+        <div id="p2Name" class="fighter-name"></div>
+        <div class="bar health"><div id="p2Health"></div></div>
+        <div class="bar meter"><div id="p2Meter"></div></div>
+      </div>
+    </div>
+
+    <div id="fightOverlay" class="fight-overlay hidden">
+      <div id="fightMessage"></div>
+      <button id="fightContinueBtn">Continue</button>
+    </div>
+
+    <div id="pausePanel" class="pause-panel hidden">
+      <h2>Paused</h2>
+      <button data-action="resume">Resume</button>
+      <button data-action="show-moves">Move List</button>
+      <button data-action="quit-fight">Quit</button>
+    </div>
+
+    <div id="movePanel" class="move-panel hidden">
+      <h2 id="moveTitle">Move List</h2>
+      <div id="moveList"></div>
+      <button data-action="close-moves">Close</button>
+    </div>
+
+    <div id="touchControls" class="touch-controls hidden">
+      <div class="touch-left">
+        <button data-touch="left">◀</button>
+        <button data-touch="down">▼</button>
+        <button data-touch="right">▶</button>
+        <button data-touch="jump">▲</button>
+      </div>
+      <div class="touch-right">
+        <button data-touch="light">L</button>
+        <button data-touch="heavy">H</button>
+        <button data-touch="special">S</button>
+        <button data-touch="grab">G</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
