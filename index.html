@@ -8,6 +8,7 @@
 </head>
 <body>
   <div id="app">
+    <div id="buildBadge" style="position:absolute;right:10px;bottom:8px;z-index:20;font:12px monospace;color:#f6e7b0;background:#101a12cc;border:1px solid #8e7132;padding:5px 8px;border-radius:6px">V2.1 PIXEL FIX</div>
     <canvas id="game" width="1280" height="720" aria-label="Animal King game canvas"></canvas>
 
     <div id="loadingScreen" class="screen active">
@@ -118,6 +119,7 @@
       </div>
     </div>
   </div>
-  <script src="game.js"></script>
+  <script>window.addEventListener('error',function(e){var d=document.createElement('div');d.style='position:fixed;inset:20px;z-index:999;background:#210;color:#fff;padding:20px;font:16px monospace;overflow:auto';d.textContent='Animal King error: '+e.message+' at line '+e.lineno;document.body.appendChild(d);});</script>
+  <script src="game.js?v=2.1"></script>
 </body>
 </html>

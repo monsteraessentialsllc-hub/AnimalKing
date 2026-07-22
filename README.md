@@ -42,3 +42,9 @@ A browser-based 2D fighting game prototype built for GitHub Pages.
 - Escape: Pause
 
 This is the first playable foundation. Art, animation, balancing, stages, skins, and advanced move behavior can be upgraded in later versions.
+
+
+## V2.1 Fix
+- Corrected pixel-sprite scale expression.
+- Removed structuredClone dependency for broader browser compatibility.
+- Added a visible build badge and runtime error display.

@@ -23,7 +23,7 @@ const defaults = {
  controller:{left:'Axis 0 -',right:'Axis 0 +',jump:'Button 0',down:'Axis 1 +',light:'Button 2',heavy:'Button 3',special:'Button 1',grab:'Button 5',pause:'Button 9'},
  difficulty:'normal'
 };
-let settings = JSON.parse(localStorage.getItem('ak-settings')||'null') || structuredClone(defaults);
+let settings = JSON.parse(localStorage.getItem('ak-settings')||'null') || JSON.parse(JSON.stringify(defaults));
 let unlocked = JSON.parse(localStorage.getItem('ak-unlocked')||'null') || ['elephant'];
 let mode='tournament', selected='elephant', running=false, paused=false, last=0, roundTime=99, gameOver=false, currentEnemyIndex=1;
 let bindTarget=null, settingsTab='keyboard';
@@ -249,7 +249,7 @@ function drawPixelAnimal(a){
    ctx.globalAlpha=.45;ctx.strokeStyle='#bde8ff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(8,-78,a.crouch?52:68,-1.15,1.15);ctx.stroke();ctx.globalAlpha=1;
  }
  ctx.translate(p.lean,0);
- const scale=a.f.id==='gorilla'?1.18:(a.f.id==='mantis'?.84:1);
+ const scale = a.f.id === 'gorilla' ? 1.18 : (a.f.id === 'mantis' ? 0.84 : 1);
  ctx.scale(scale,scale*p.squash);
  // shadow
  ctx.globalAlpha=.25;px(-42,-4,84,10,'#000');ctx.globalAlpha=1;
@@ -357,7 +357,7 @@ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{
  if(a==='settings'){show('settingsScreen');renderSettings()}
  if(a==='credits')show('creditsScreen');
  if(a==='back-main')show('mainMenu');
- if(a==='reset-controls'){settings=structuredClone(defaults);save();renderSettings()}
+ if(a==='reset-controls'){settings=JSON.parse(JSON.stringify(defaults));save();renderSettings()}
  if(a==='resume'){paused=false;pausePanel.classList.add('hidden')}
  if(a==='show-moves')showMoves();
  if(a==='close-moves')movePanel.classList.add('hidden');
