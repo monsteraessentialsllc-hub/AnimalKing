@@ -190,6 +190,27 @@ function impact(x,y,type,n){
  }
  impactRings.push({x,y,r:5,life:type==='special'?18:12,max:type==='special'?60:36,color:palette[0]});
 }
+function physics(a){
+ if(a.stun>0)a.stun--;
+ if(a.cooldown>0)a.cooldown--;
+ if(a.attack>0)a.attack--;
+ if(a.hitFlash>0)a.hitFlash--;
+ a.animFrame++;
+ if(Math.abs(a.vx)>.5&&a.onGround)a.walkCycle+=Math.abs(a.vx)*.13;
+ a.x+=a.vx;
+ a.vx*=.82;
+ a.vy+=.55;
+ a.y+=a.vy;
+ if(a.y>=560){a.y=560;a.vy=0;a.onGround=true}else a.onGround=false;
+ a.x=Math.max(55,Math.min(1225,a.x));
+ if(a.stun>0)a.anim='hit';
+ else if(a.attack>0)a.anim=a.attackType;
+ else if(a.block)a.anim=a.crouch?'crouchBlock':'block';
+ else if(!a.onGround)a.anim='jump';
+ else if(a.crouch)a.anim='crouch';
+ else if(Math.abs(a.vx)>.35)a.anim='walk';
+ else a.anim='idle';
+}
 function update(dt){
  if(paused||gameOver)return;
  if(hitStop>0){hitStop--;return}
