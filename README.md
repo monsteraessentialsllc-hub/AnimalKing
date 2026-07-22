@@ -17,6 +17,9 @@ A browser-based 2D fighting game prototype built for GitHub Pages.
 - Main menu: Tournament, Practice, Settings, Credits
 - Seven fighters
 - Tournament character unlocking
+- Custom pixel-art animal fighters
+- Idle, walk, jump, crouch, block, hit, light, heavy, grab, and special poses
+- Hit sparks, impact rings, damage numbers, hit-stop, flashes, and screen shake
 - Player-vs-CPU combat
 - High block by holding back
 - Low block by holding down-back
